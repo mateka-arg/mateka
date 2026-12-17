@@ -106,7 +106,7 @@ const PRODUCTOS = [
     categoria: "Accesorios",
     material: "Acero inoxidable",
     precio: 6000,
-    imagen: "bombilla-pico-de-loro.jpg.jpg",
+    imagen: "bombilla-pico-de-loro.jpg",
     descripcion: "Es de acero inoxidable. Bombilla pico de loro de diseño clásico y curvo, resistente y fácil de limpiar."
   }
 ];
