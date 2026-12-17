@@ -1,179 +1,217 @@
+/* ==========================================
+   ESTILOS GENERALES Y PALETA DE MATEKA
+   ========================================== */
 :root {
-  --bg-crema: #f7f3ed;
-  --bg-tarjeta: #ffffff;
-  --marron-oscuro: #3e2c23;
-  --marron-medio: #6f4e37;
-  --beige-suave: #e6ddd0;
-  --texto: #2e241f;
-  --texto-suave: #6c5d53;
+  --color-madera-oscura: #2b1810;
+  --color-madera-medio: #442618;
+  --color-cuero-calido: #8b532b;
+  --color-yerba-verde: #415d31;
+  --color-fondo-arena: #f5efe6;
+  --color-pergamino-claro: #faf7f2;
+  --color-texto-oscuro: #1f130d;
+  --color-dorado-detalle: #d4af37;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #128c7e;
+  --fuente-titulo: 'Cinzel', 'Georgia', serif;
+  --fuente-cuerpo: 'Outfit', 'Segoe UI', system-ui, sans-serif;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--bg-crema);
-  color: var(--texto);
-  line-height: 1.5;
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo-arena);
+  background-image: radial-gradient(#e8dfd3 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--color-texto-oscuro);
+  line-height: 1.6;
 }
 
-header {
+/* ==========================================
+   CINTA SUPERIOR (TRADICIÓN Y ENVÍOS)
+   ========================================== */
+.top-bar {
+  background-color: #d4c4a8;
+  color: #3e2617;
   text-align: center;
-  padding: 3rem 1.5rem 2rem;
-  background-color: var(--beige-suave);
-  border-bottom: 1px solid #d9cebe;
+  padding: 8px 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #bda886;
 }
 
-header h1 {
-  font-size: 2.5rem;
-  letter-spacing: 0.25em;
-  color: var(--marron-oscuro);
-  font-weight: 700;
+/* ==========================================
+   BANNER HERO CON MADERA Y LOGO
+   ========================================== */
+.hero-banner {
+  position: relative;
+  background: linear-gradient(rgba(30, 15, 8, 0.45), rgba(30, 15, 8, 0.85)),
+              url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=40&w=1200') center/cover no-repeat;
+  /* Fondo rústico de base */
+  background-color: var(--color-madera-oscura);
+  border-bottom: 5px solid var(--color-cuero-calido);
+  padding: 40px 20px 30px 20px;
+  text-align: center;
+  overflow: hidden;
 }
 
-header p {
-  margin-top: 0.5rem;
-  color: var(--texto-suave);
-  font-size: 1rem;
-  letter-spacing: 0.05em;
+/* Trenzado decorativo de cuero superior e inferior */
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(45deg, #8b532b, #8b532b 10px, #442618 10px, #442618 20px);
 }
 
-.filtros {
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Hojas de yerba decorativas en el banner (desktop) */
+.decor-leaf-left, .decor-leaf-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 110px;
+  opacity: 0.25;
+  pointer-events: none;
+  display: none;
+}
+.decor-leaf-left { left: -140px; }
+.decor-leaf-right { right: -140px; }
+
+@media (min-width: 1024px) {
+  .decor-leaf-left, .decor-leaf-right { display: block; }
+}
+
+/* Contenedor del Logo Circular */
+.logo-container {
+  display: inline-block;
+  background: radial-gradient(circle, rgba(68,38,24,0.3) 0%, rgba(31,19,13,0) 70%);
+  padding: 10px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.logo-img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 15px rgba(0,0,0,0.65));
+  transition: transform 0.4s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.04) rotate(1deg);
+}
+
+.hero-subtitle {
+  color: #f7ede2;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* ==========================================
+   BARRA DE FILTROS (ESTILO CUERO / MADERA)
+   ========================================== */
+.filter-bar-container {
+  background-color: var(--color-madera-oscura);
+  border-bottom: 3px solid #6b3e21;
+  padding: 15px 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.filter-bar {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
-  margin: 2rem auto 1rem;
-  flex-wrap: wrap;
-  padding: 0 1rem;
+  gap: 12px;
 }
 
-.btn-filtro {
-  background: transparent;
-  border: 1.5px solid var(--marron-medio);
-  color: var(--marron-oscuro);
-  padding: 0.5rem 1.25rem;
-  border-radius: 999px;
-  cursor: pointer;
+.filter-btn {
+  background-color: #3d2114;
+  color: #ebd9c5;
+  border: 1px solid #633821;
+  padding: 10px 24px;
+  border-radius: 30px;
   font-size: 0.9rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(255,255,255,0.05);
 }
 
-.btn-filtro:hover,
-.btn-filtro.activo {
-  background-color: var(--marron-oscuro);
-  border-color: var(--marron-oscuro);
+.filter-btn:hover {
+  background-color: var(--color-cuero-calido);
   color: #fff;
+  border-color: #a36538;
 }
 
-main {
-  max-width: 1150px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 4rem;
+.filter-btn.active {
+  background-color: var(--color-cuero-calido);
+  color: #fff;
+  border-color: var(--color-dorado-detalle);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4), inset 0 1px 2px rgba(255,255,255,0.1);
 }
 
-.grid-productos {
+/* ==========================================
+   CONTENEDOR PRINCIPAL Y GRIDS
+   ========================================== */
+.main-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Grilla de Productos (conserva tu estructura) */
+.productos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.75rem;
+  gap: 25px;
 }
 
-.tarjeta {
-  background-color: var(--bg-tarjeta);
-  border-radius: 14px;
+/* ==========================================
+   TARJETAS DE PRODUCTOS (TU DISEÑO PULIDO)
+   ========================================== */
+.producto-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e1d6c5;
   overflow: hidden;
-  border: 1px solid #e7dfd4;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 3px 10px rgba(43, 24, 16, 0.06);
 }
 
-.tarjeta:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(62, 44, 35, 0.08);
+.producto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(43, 24, 16, 0.12);
 }
 
-.tarjeta img {
-  width: 100%;
-  height: 290px;
-  object-fit: cover;
-  background-color: var(--beige-suave);
-}
-
-.tarjeta-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.etiqueta {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--marron-medio);
-  margin-bottom: 0.35rem;
-  font-weight: 600;
-}
-
-.tarjeta h2 {
-  font-size: 1.1rem;
-  color: var(--marron-oscuro);
-  margin-bottom: 0.4rem;
-}
-
-.material {
-  font-size: 0.85rem;
-  color: var(--texto-suave);
-  margin-bottom: 0.6rem;
-  font-style: italic;
-}
-
-.descripcion {
-  font-size: 0.9rem;
-  color: var(--texto-suave);
-  margin-bottom: 1.25rem;
-  flex: 1;
-}
-
-.tarjeta-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #f0e9df;
-}
-
-.precio {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--marron-oscuro);
-}
-
-.btn-whatsapp {
-  background-color: var(--marron-medio);
-  color: #fff;
-  text-decoration: none;
-  padding: 0.55rem 0.95rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: background-color 0.2s ease;
-}
-
-.btn-whatsapp:hover {
-  background-color: var(--marron-oscuro);
-}
-
-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  color: var(--texto-suave);
-  font-size: 0.85rem;
-  border-top: 1px solid #e7dfd4;
-}
+.producto-imagen-wrapper {
+  position: relative;
+  width
