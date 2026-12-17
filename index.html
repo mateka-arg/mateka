@@ -1,81 +1,121 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MATEKA — Mates y Accesorios</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATEKA — Mates y Accesorios</title>
+    <!-- Fuentes elegantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> <!-- O estilos.css según cómo se llame tu archivo -->
 </head>
 <body>
 
-  <header>
-    <h1>MATEKA</h1>
-    <p>Mates artesanales & accesorios seleccionados</p>
-  </header>
+    <!-- Cinta superior de envíos -->
+    <div class="top-bar">
+        Tradición y Calidad Artesanal • Envíos a todo el país
+    </div>
 
-  <div class="filtros">
-    <button class="btn-filtro activo" data-categoria="Todos">Todos</button>
-    <button class="btn-filtro" data-categoria="Mates">Mates</button>
-    <button class="btn-filtro" data-categoria="Accesorios">Accesorios</button>
-  </div>
-
-  <main>
-    <section id="catalogo" class="grid-productos"></section>
-  </main>
-
-  <footer>
-    <p>© 2026 MATEKA — Todos los derechos reservados.</p>
-  </footer>
-
-  <script src="productos.js"></script>
-  <script>
-    const contenedor = document.getElementById("catalogo");
-    const botones = document.querySelectorAll(".btn-filtro");
-
-    function formatearPrecio(valor) {
-      return "$" + valor.toLocaleString("es-AR");
-    }
-
-    function renderizarProductos(filtro = "Todos") {
-      contenedor.innerHTML = "";
-      const filtrados = filtro === "Todos"
-        ? PRODUCTOS
-        : PRODUCTOS.filter(p => p.categoria === filtro);
-
-      filtrados.forEach(producto => {
-        const mensaje = encodeURIComponent(
-          `Hola MATEKA! Quiero consultar por: ${producto.nombre} (${formatearPrecio(producto.precio)})`
-        );
-        const linkWa = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensaje}`;
-
-        const card = document.createElement("article");
-        card.className = "tarjeta";
-        card.innerHTML = `
-          <img src="${producto.imagen}" alt="${producto.nombre}" loading="lazy" />
-          <div class="tarjeta-body">
-            <span class="etiqueta">${producto.categoria}</span>
-            <h2>${producto.nombre}</h2>
-            <p class="material">${producto.material}</p>
-            <p class="descripcion">${producto.descripcion}</p>
-            <div class="tarjeta-footer">
-              <span class="precio">${formatearPrecio(producto.precio)}</span>
-              <a href="${linkWa}" target="_blank" rel="noopener" class="btn-whatsapp">Consultar</a>
+    <!-- Banner Hero de Madera con el Logo -->
+    <header class="hero-banner">
+        <div class="hero-content">
+            <!-- Hojas decorativas de yerba mate -->
+            <span class="decor-leaf-left">🍃</span>
+            <div class="logo-container">
+                <img src="logo-mateka.png" alt="MATEKA Mates y Accesorios" class="logo-img">
             </div>
-          </div>
-        `;
-        contenedor.appendChild(card);
-      });
-    }
+            <p class="hero-subtitle">Mates y Accesorios Artesanales • Envíos desde Misiones, Argentina</p>
+            <span class="decor-leaf-right">🍃</span>
+        </div>
+    </header>
 
-    botones.forEach(btn => {
-      btn.addEventListener("click", () => {
-        botones.forEach(b => b.classList.remove("activo"));
-        btn.classList.add("activo");
-        renderizarProductos(btn.dataset.categoria);
-      });
-    });
+    <!-- Barra de Filtros Estilo Cuero / Madera -->
+    <div class="filter-bar-container">
+        <nav class="filter-bar">
+            <button class="filter-btn active" onclick="filtrarCategoria('Todos')">Todos</button>
+            <button class="filter-btn" onclick="filtrarCategoria('Mates')">Mates</button>
+            <button class="filter-btn" onclick="filtrarCategoria('Accesorios')">Accesorios</button>
+        </nav>
+    </div>
 
-    renderizarProductos();
-  </script>
+    <!-- Contenedor Principal de Productos -->
+    <main class="main-container">
+        <div id="productos-grid" class="productos-grid">
+            <!-- Se cargan dinámicamente con productos.js -->
+        </div>
+    </main>
+
+    <!-- Pie de página rústico -->
+    <footer>
+        <div class="footer-content">
+            <h3 class="footer-brand">MATEKA</h3>
+            <p class="footer-tagline">Mates y Accesorios Artesanales • Misiones, Argentina</p>
+            <div class="footer-divider"></div>
+            <p class="footer-copy">&copy; 2026 MATEKA. Hecho con orgullo misionero.</p>
+        </div>
+    </footer>
+
+    <script src="productos.js"></script>
+    <script>
+        // Lógica de filtrado (manteniendo lo que ya tenías)
+        let categoriaActual = 'Todos';
+
+        function renderizarProductos(categoria = 'Todos') {
+            const grid = document.getElementById('productos-grid');
+            grid.innerHTML = '';
+            
+            const productosFiltrados = categoria === 'Todos' 
+                ? PRODUCTOS 
+                : PRODUCTOS.filter(p => p.categoria.toLowerCase() === categoria.toLowerCase());
+
+            productosFiltrados.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'producto-card';
+                
+                // Mensaje para WhatsApp
+                const mensaje = encodeURIComponent(`Hola MATEKA! Me interesa el producto: ${prod.nombre} ($${prod.precio.toLocaleString('es-AR')})`);
+                const urlWhatsapp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensaje}`;
+
+                card.innerHTML = `
+                    <div class="producto-imagen-wrapper">
+                        <img src="${prod.imagen}" alt="${prod.nombre}" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300?text=Mateka'">
+                        <span class="producto-categoria-tag">${prod.categoria}</span>
+                    </div>
+                    <div class="producto-info">
+                        <h3 class="producto-nombre">${prod.nombre}</h3>
+                        <div class="producto-material">${prod.material}</div>
+                        <p class="producto-descripcion">${prod.descripcion}</p>
+                        <div class="producto-precio-fila">
+                            <span class="precio-label">Precio</span>
+                            <span class="producto-precio">$${prod.precio.toLocaleString('es-AR')}</span>
+                        </div>
+                        <a href="${urlWhatsapp}" target="_blank" class="btn-whatsapp">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.265 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.855.001-2.63-1.02-5.101-2.877-6.959-1.858-1.858-4.331-2.88-6.967-2.881-5.442 0-9.867 4.42-9.87 9.856-.001 1.761.47 3.483 1.365 5.011l-.98 3.582 3.664-.961zm11.366-5.875c-.327-.164-1.938-.956-2.239-1.066-.301-.111-.521-.165-.74.164-.219.33-.85.111-1.042.33-.192.219-.384.246-.711.082-.327-.164-1.383-.51-2.637-1.627-.976-.87-1.635-1.947-1.827-2.274-.192-.327-.02-.504.143-.668.147-.147.327-.384.492-.575.164-.192.219-.327.328-.547.11-.219.055-.41-.027-.575-.082-.164-.74-1.78-.101-2.651-.252-.604-.515-.521-.74-.521-.192-.01-.41-.01-.628-.01-.219 0-.575.082-.876.411-.3.33-1.148 1.121-1.148 2.735 0 1.614 1.176 3.172 1.34 3.391.164.219 2.314 3.533 5.606 4.954.783.338 1.396.541 1.874.693.788.251 1.505.215 2.072.13.632-.095 1.938-.792 2.212-1.558.274-.766.274-1.422.192-1.558-.082-.136-.3-.219-.627-.384z"/>
+                            </svg>
+                            Consultar por WhatsApp
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filtrarCategoria(cat) {
+            categoriaActual = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.trim().toLowerCase() === cat.toLowerCase()) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            renderizarProductos(cat);
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarProductos('Todos');
+        });
+    </script>
 </body>
 </html>
