@@ -51,11 +51,15 @@ body {
    ========================================== */
 .hero-banner {
   position: relative;
-  background-color: #2b1810;
-  border-bottom: 5px solid #8b532b;
-  padding: 40px 20px 30px 20px;
-  text-align: center;
-  overflow: hidden;
+ background: 
+  repeating-linear-gradient(
+    90deg,
+    #3d2314 0px,
+    #3d2314 50px,
+    #27160c 50px,
+    #27160c 100px
+  ),
+  #311b0e;
 
 }
 
