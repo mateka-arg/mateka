@@ -6,7 +6,7 @@
     <title>MATEKA — Mates y Accesorios</title>
     <!-- Fuentes elegantes -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css"> <!-- O estilos.css según cómo se llame tu archivo -->
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
@@ -44,6 +44,33 @@
         </div>
     </main>
 
+    <!-- Botón flotante del carrito -->
+    <button id="carrito-flotante" class="carrito-flotante" onclick="toggleCarrito(true)">
+        🛒 Carrito (<span id="carrito-contador">0</span>)
+    </button>
+
+    <!-- Panel lateral del carrito -->
+    <div id="carrito-overlay" class="carrito-overlay" onclick="cerrarDesdeFondo(event)">
+        <aside class="carrito-panel">
+            <div>
+                <div class="carrito-header">
+                    <h3>Tu pedido MATEKA</h3>
+                    <button class="carrito-cerrar" onclick="toggleCarrito(false)" aria-label="Cerrar carrito">&times;</button>
+                </div>
+                <div id="carrito-items" class="carrito-items"></div>
+            </div>
+            <div class="carrito-footer">
+                <div class="carrito-total">
+                    <span>Total</span>
+                    <span id="carrito-total">$0</span>
+                </div>
+                <button class="btn-enviar-pedido" onclick="enviarPedidoWhatsApp()">
+                    Enviar pedido por WhatsApp
+                </button>
+            </div>
+        </aside>
+    </div>
+
     <!-- Pie de página rústico -->
     <footer>
         <div class="footer-content">
@@ -56,21 +83,22 @@
 
     <script src="productos.js"></script>
     <script>
-        // Lógica de filtrado (manteniendo lo que ya tenías)
+        const TELEFONO_WHATSAPP = '5493754524366';
         let categoriaActual = 'Todos';
+        let carrito = [];
 
         function renderizarProductos(categoria = 'Todos') {
             const grid = document.getElementById('productos-grid');
             grid.innerHTML = '';
-            
-            const productosFiltrados = categoria === 'Todos' 
-                ? PRODUCTOS 
+
+            const productosFiltrados = categoria === 'Todos'
+                ? PRODUCTOS
                 : PRODUCTOS.filter(p => p.categoria.toLowerCase() === categoria.toLowerCase());
 
             productosFiltrados.forEach(prod => {
                 const card = document.createElement('div');
                 card.className = 'producto-card';
-                
+
                 // Mensaje para WhatsApp
                 const mensaje = encodeURIComponent(`Hola MATEKA! Me interesa el producto: ${prod.nombre} ($${prod.precio.toLocaleString('es-AR')})`);
                 const urlWhatsapp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensaje}`;
@@ -94,6 +122,9 @@
                             </svg>
                             Consultar por WhatsApp
                         </a>
+                        <button class="btn-agregar-carrito" onclick="agregarAlCarrito('${encodeURIComponent(prod.nombre)}', ${Number(prod.precio)})">
+                            + Agregar al carrito
+                        </button>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -112,9 +143,106 @@
             renderizarProductos(cat);
         }
 
+        function toggleCarrito(abrir) {
+            const overlay = document.getElementById('carrito-overlay');
+            if (abrir) {
+                overlay.classList.add('abierto');
+            } else {
+                overlay.classList.remove('abierto');
+            }
+        }
+
+        function cerrarDesdeFondo(event) {
+            if (event.target.id === 'carrito-overlay') {
+                toggleCarrito(false);
+            }
+        }
+
+        function agregarAlCarrito(nombreCodificado, precio) {
+            const nombre = decodeURIComponent(nombreCodificado);
+            const existente = carrito.find(item => item.nombre === nombre);
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
+                carrito.push({ nombre, precio, cantidad: 1 });
+            }
+            renderizarCarrito();
+            toggleCarrito(true);
+        }
+
+        function cambiarCantidad(index, delta) {
+            if (!carrito[index]) return;
+            carrito[index].cantidad += delta;
+            if (carrito[index].cantidad <= 0) {
+                carrito.splice(index, 1);
+            }
+            renderizarCarrito();
+        }
+
+        function eliminarItem(index) {
+            carrito.splice(index, 1);
+            renderizarCarrito();
+        }
+
+        function renderizarCarrito() {
+            const contenedor = document.getElementById('carrito-items');
+            const contador = document.getElementById('carrito-contador');
+            const totalEl = document.getElementById('carrito-total');
+
+            const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            const totalMonto = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+            contador.textContent = totalUnidades;
+            totalEl.textContent = `$${totalMonto.toLocaleString('es-AR')}`;
+
+            if (carrito.length === 0) {
+                contenedor.innerHTML = '<p style="color:#70584b; font-size:0.9rem;">Todavía no agregaste productos.</p>';
+                return;
+            }
+
+            contenedor.innerHTML = carrito.map((item, idx) => `
+                <div class="carrito-item">
+                    <div>
+                        <div class="carrito-item-nombre">${item.nombre}</div>
+                        <div class="carrito-item-sub">Subtotal: $${(item.precio * item.cantidad).toLocaleString('es-AR')}</div>
+                    </div>
+                    <div class="carrito-controles">
+                        <button class="carrito-cant-btn" onclick="cambiarCantidad(${idx}, -1)">-</button>
+                        <span>${item.cantidad}</span>
+                        <button class="carrito-cant-btn" onclick="cambiarCantidad(${idx}, 1)">+</button>
+                        <button class="carrito-eliminar-btn" onclick="eliminarItem(${idx})" title="Quitar">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function enviarPedidoWhatsApp() {
+            if (carrito.length === 0) {
+                alert('Agregá al menos un producto antes de enviar el pedido.');
+                return;
+            }
+
+            const lineas = carrito.map(item =>
+                `• ${item.cantidad}x ${item.nombre} — $${(item.precio * item.cantidad).toLocaleString('es-AR')}`
+            );
+            const totalMonto = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+            const texto = [
+                'Hola MATEKA! Quiero hacer el siguiente pedido:',
+                '',
+                ...lineas,
+                '',
+                `Total: $${totalMonto.toLocaleString('es-AR')}`
+            ].join('\n');
+
+            const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
         // Inicializar
         document.addEventListener('DOMContentLoaded', () => {
             renderizarProductos('Todos');
+            renderizarCarrito();
         });
     </script>
 </body>
