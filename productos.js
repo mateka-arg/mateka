@@ -99,5 +99,14 @@ const PRODUCTOS = [
     precio: 17000,
     imagen: "canasta-simil.jpg.jpg",
     descripcion: "Matera tipo canasta de estructura firme en tono negro con pespuntes contrastantes y manija reforzada, cómoda para trasladar tu equipo de mate a todos lados."
+  },
+  {
+    id: 12,
+    nombre: "Bombilla Pico de Loro",
+    categoria: "Accesorios",
+    material: "Acero inoxidable",
+    precio: 6000,
+    imagen: "bombilla-pico-de-loro.jpg",
+    descripcion: "Es de acero inoxidable. Bombilla pico de loro de diseño clásico y curvo, resistente y fácil de limpiar."
   }
 ];
