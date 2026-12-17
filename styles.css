@@ -1,0 +1,179 @@
+:root {
+  --bg-crema: #f7f3ed;
+  --bg-tarjeta: #ffffff;
+  --marron-oscuro: #3e2c23;
+  --marron-medio: #6f4e37;
+  --beige-suave: #e6ddd0;
+  --texto: #2e241f;
+  --texto-suave: #6c5d53;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-crema);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  background-color: var(--beige-suave);
+  border-bottom: 1px solid #d9cebe;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  letter-spacing: 0.25em;
+  color: var(--marron-oscuro);
+  font-weight: 700;
+}
+
+header p {
+  margin-top: 0.5rem;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem auto 1rem;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+.btn-filtro {
+  background: transparent;
+  border: 1.5px solid var(--marron-medio);
+  color: var(--marron-oscuro);
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+  background-color: var(--marron-oscuro);
+  border-color: var(--marron-oscuro);
+  color: #fff;
+}
+
+main {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+.tarjeta {
+  background-color: var(--bg-tarjeta);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e7dfd4;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(62, 44, 35, 0.08);
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  background-color: var(--beige-suave);
+}
+
+.tarjeta-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.etiqueta {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--marron-medio);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.tarjeta h2 {
+  font-size: 1.1rem;
+  color: var(--marron-oscuro);
+  margin-bottom: 0.4rem;
+}
+
+.material {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.6rem;
+  font-style: italic;
+}
+
+.descripcion {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.tarjeta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f0e9df;
+}
+
+.precio {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--marron-oscuro);
+}
+
+.btn-whatsapp {
+  background-color: var(--marron-medio);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--marron-oscuro);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  border-top: 1px solid #e7dfd4;
+}

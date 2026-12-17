@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATEKA — Mates y Accesorios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>MATEKA</h1>
+    <p>Mates artesanales & accesorios seleccionados</p>
+  </header>
+
+  <div class="filtros">
+    <button class="btn-filtro activo" data-categoria="Todos">Todos</button>
+    <button class="btn-filtro" data-categoria="Mates">Mates</button>
+    <button class="btn-filtro" data-categoria="Accesorios">Accesorios</button>
+  </div>
+
+  <main>
+    <section id="catalogo" class="grid-productos"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 MATEKA — Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="productos.js"></script>
+  <script>
+    const contenedor = document.getElementById("catalogo");
+    const botones = document.querySelectorAll(".btn-filtro");
+
+    function formatearPrecio(valor) {
+      return "$" + valor.toLocaleString("es-AR");
+    }
+
+    function renderizarProductos(filtro = "Todos") {
+      contenedor.innerHTML = "";
+      const filtrados = filtro === "Todos"
+        ? PRODUCTOS
+        : PRODUCTOS.filter(p => p.categoria === filtro);
+
+      filtrados.forEach(producto => {
+        const mensaje = encodeURIComponent(
+          `Hola MATEKA! Quiero consultar por: ${producto.nombre} (${formatearPrecio(producto.precio)})`
+        );
+        const linkWa = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensaje}`;
+
+        const card = document.createElement("article");
+        card.className = "tarjeta";
+        card.innerHTML = `
+          <img src="${producto.imagen}" alt="${producto.nombre}" loading="lazy" />
+          <div class="tarjeta-body">
+            <span class="etiqueta">${producto.categoria}</span>
+            <h2>${producto.nombre}</h2>
+            <p class="material">${producto.material}</p>
+            <p class="descripcion">${producto.descripcion}</p>
+            <div class="tarjeta-footer">
+              <span class="precio">${formatearPrecio(producto.precio)}</span>
+              <a href="${linkWa}" target="_blank" rel="noopener" class="btn-whatsapp">Consultar</a>
+            </div>
+          </div>
+        `;
+        contenedor.appendChild(card);
+      });
+    }
+
+    botones.forEach(btn => {
+      btn.addEventListener("click", () => {
+        botones.forEach(b => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        renderizarProductos(btn.dataset.categoria);
+      });
+    });
+
+    renderizarProductos();
+  </script>
+</body>
+</html>
