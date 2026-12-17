@@ -51,16 +51,42 @@ body {
    ========================================== */
 .hero-banner {
   position: relative;
- background: 
-  repeating-linear-gradient(
-    90deg,
-    #3d2314 0px,
-    #3d2314 50px,
-    #27160c 50px,
-    #27160c 100px
-  ),
-  #311b0e;
-
+  background-color: #2c170d;
+  background-image:
+    /* Líneas horizontales de separación entre tablas */
+    repeating-linear-gradient(
+      0deg,
+      rgba(15, 7, 3, 0.75) 0px,
+      rgba(15, 7, 3, 0.75) 2px,
+      rgba(255, 210, 165, 0.08) 2px,
+      rgba(255, 210, 165, 0.08) 4px,
+      transparent 4px,
+      transparent 68px
+    ),
+    /* Vetas finas de madera */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 205, 155, 0.03) 0px,
+      rgba(255, 205, 155, 0.03) 3px,
+      rgba(18, 8, 4, 0.14) 3px,
+      rgba(18, 8, 4, 0.14) 9px,
+      transparent 9px,
+      transparent 19px
+    ),
+    /* Variación cálida de tono entre tablas */
+    linear-gradient(
+      180deg,
+      #4a2818 0%,
+      #361c10 34%,
+      #422314 35%,
+      #2a150b 68%,
+      #3d2012 69%,
+      #241108 100%
+    );
+  border-bottom: 5px solid #8b532b;
+  padding: 40px 20px 30px 20px;
+  text-align: center;
+  overflow: hidden;
 }
 
 /* Trenzado decorativo de cuero superior e inferior */
