@@ -14,7 +14,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Calabaza forrada",
     precio: 22000,
-    imagen: "img/imperial-virola-acero.jpg",
+    imagen: "imperial-virola-acero.jpg",
     descripcion: "Mate imperial en tono oscuro con virola de acero cincelada y base firme, diseñado para quienes prefieren un estilo sobrio con detalles tradicionales."
   },
   {
@@ -23,7 +23,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Calabaza forrada",
     precio: 33000,
-    imagen: "img/imperial-animal-print.jpg",
+    imagen: "imperial-animal-print.jpg",
     descripcion: "Mate imperial forrado en cuero estampado tipo animal print con guarda cincelada y base resistente, pensado para destacar con un estilo audaz y tradicional."
   },
   {
@@ -32,7 +32,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Calabaza forrada",
     precio: 40000,
-    imagen: "img/imperial-roma-animal-print.jpg",
+    imagen: "imperial-roma-animal-print.jpg",
     descripcion: "Modelo Imperial Roma con revestimiento animal print y doble detalle metálico cincelado superior e inferior que realza su presencia."
   },
   {
@@ -41,7 +41,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Calabaza forrada",
     precio: 27000,
-    imagen: "img/imperial-avejentado.jpg",
+    imagen: "imperial-avejentado.jpg",
     descripcion: "Mate imperial con acabado en cuero avejentado marrón, guarda metálica labrada y cuatro patas de apoyo que le aportan firmeza y carácter clásico."
   },
   {
@@ -50,7 +50,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Madera / Bicolor",
     precio: 28000,
-    imagen: "img/ranchero.jpg",
+    imagen: "ranchero.jpg",
     descripcion: "Mate ranchero con acabado bicolor que combina el tono cálido de su cuerpo con terminación clara, práctico y con identidad campera."
   },
   {
@@ -59,7 +59,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Madera de algarrobo",
     precio: 20000,
-    imagen: "img/imperial-algarrobo.jpg",
+    imagen: "imperial-algarrobo.jpg",
     descripcion: "Mate imperial torneado en madera de algarrobo con vetas naturales y virola labrada, combinando calidez orgánica con terminación artesanal."
   },
   {
@@ -68,7 +68,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Madera de algarrobo",
     precio: 15000,
-    imagen: "img/camionero-algarrobo.jpg",
+    imagen: "camionero-algarrobo.jpg",
     descripcion: "Mate camionero torneado en madera de algarrobo con contraste natural en sus vetas y terminación metálica en el borde, cómodo para cebadas abundantes."
   },
   {
@@ -77,7 +77,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Calabaza forrada",
     precio: 20000,
-    imagen: "img/torpedo-virola-acero.jpg",
+    imagen: "torpedo-virola-acero.jpg",
     descripcion: "Mate de formato torpedo forrado en cuero oscuro con base reforzada y virola de acero pulido, ideal para quienes buscan comodidad en mano y conservación térmica."
   },
   {
@@ -86,7 +86,7 @@ const PRODUCTOS = [
     categoria: "Mates",
     material: "Calabaza",
     precio: 17000,
-    imagen: "img/camionero-base-cuero.jpg",
+    imagen: "camionero-base-cuero.jpg",
     descripcion: "Mate camionero de boca amplia y base de cuero natural, pensado para cebadas rendidoras y un agarre firme en el día a día o en viaje."
   },
   {
@@ -95,7 +95,7 @@ const PRODUCTOS = [
     categoria: "Accesorios",
     material: "Alpaca",
     precio: 26000,
-    imagen: "img/bombillon-alpaca.jpg",
+    imagen: "bombillon-alpaca.jpg",
     descripcion: "Bombillón de alpaca con detalle trenzado en el cuerpo y pala perforada para un buen filtrado, ideal para acompañar mates imperiales o camioneros."
   },
   {
@@ -104,7 +104,7 @@ const PRODUCTOS = [
     categoria: "Accesorios",
     material: "Símil cuero",
     precio: 17000,
-    imagen: "img/canasta-simil.jpg",
+    imagen: "canasta-simil.jpg",
     descripcion: "Matera tipo canasta de estructura firme en tono negro con pespuntes contrastantes y manija reforzada, cómoda para trasladar tu equipo de mate a todos lados."
   }
 ];
