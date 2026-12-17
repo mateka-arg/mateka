@@ -51,14 +51,12 @@ body {
    ========================================== */
 .hero-banner {
   position: relative;
-  background: linear-gradient(rgba(30, 15, 8, 0.45), rgba(30, 15, 8, 0.85)),
-              url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=40&w=1200') center/cover no-repeat;
-  /* Fondo rústico de base */
-  background-color: var(--color-madera-oscura);
-  border-bottom: 5px solid var(--color-cuero-calido);
+  background-color: #2b1810;
+  border-bottom: 5px solid #8b532b;
   padding: 40px 20px 30px 20px;
   text-align: center;
   overflow: hidden;
+
 }
 
 /* Trenzado decorativo de cuero superior e inferior */
