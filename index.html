@@ -86,6 +86,10 @@
         let categoriaActual = 'Todos';
         let carrito = [];
 
+        function tieneStock(prod) {
+            return prod.stock !== false && prod.agotado !== true;
+        }
+
         function renderizarProductos(categoria = 'Todos') {
             const grid = document.getElementById('productos-grid');
             grid.innerHTML = '';
@@ -95,17 +99,38 @@
                 : PRODUCTOS.filter(p => p.categoria.toLowerCase() === categoria.toLowerCase());
 
             productosFiltrados.forEach(prod => {
+                const disponible = tieneStock(prod);
                 const card = document.createElement('div');
-                card.className = 'producto-card';
+                card.className = disponible ? 'producto-card' : 'producto-card sin-stock';
 
                 // Mensaje para WhatsApp
                 const mensaje = encodeURIComponent(`Hola MATEKA! Me interesa el producto: ${prod.nombre} ($${prod.precio.toLocaleString('es-AR')})`);
                 const urlWhatsapp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensaje}`;
 
+                const badgeStock = disponible
+                    ? ''
+                    : `<span class="badge-sin-stock">Sin stock</span>`;
+
+                const botonWhatsapp = disponible
+                    ? `<a href="${urlWhatsapp}" target="_blank" class="btn-whatsapp">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.265 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.855.001-2.63-1.02-5.101-2.877-6.959-1.858-1.858-4.331-2.88-6.967-2.881-5.442 0-9.867 4.42-9.87 9.856-.001 1.761.47 3.483 1.365 5.011l-.98 3.582 3.664-.961zm11.366-5.875c-.327-.164-1.938-.956-2.239-1.066-.301-.111-.521-.165-.74.164-.219.33-.85.111-1.042.33-.192.219-.384.246-.711.082-.327-.164-1.383-.51-2.637-1.627-.976-.87-1.635-1.947-1.827-2.274-.192-.327-.02-.504.143-.668.147-.147.327-.384.492-.575.164-.192.219-.327.328-.547.11-.219.055-.41-.027-.575-.082-.164-.74-1.78-.101-2.651-.252-.604-.515-.521-.74-.521-.192-.01-.41-.01-.628-.01-.219 0-.575.082-.876.411-.3.33-1.148 1.121-1.148 2.735 0 1.614 1.176 3.172 1.34 3.391.164.219 2.314 3.533 5.606 4.954.783.338 1.396.541 1.874.693.788.251 1.505.215 2.072.13.632-.095 1.938-.792 2.212-1.558.274-.766.274-1.422.192-1.558-.082-.136-.3-.219-.627-.384z"/>
+                            </svg>
+                            Consultar por WhatsApp
+                        </a>`
+                    : `<span class="btn-whatsapp deshabilitado" aria-disabled="true">WhatsApp no disponible</span>`;
+
+                const botonCarrito = disponible
+                    ? `<button class="btn-agregar-carrito" onclick="agregarAlCarrito('${encodeURIComponent(prod.nombre)}', ${Number(prod.precio)})">
+                            + Agregar al carrito
+                        </button>`
+                    : `<button class="btn-sin-stock" type="button" disabled>✕ Sin stock</button>`;
+
                 card.innerHTML = `
                     <div class="producto-imagen-wrapper">
                         <img src="${prod.imagen}" alt="${prod.nombre}" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300?text=Mateka'">
                         <span class="producto-categoria-tag">${prod.categoria}</span>
+                        ${badgeStock}
                     </div>
                     <div class="producto-info">
                         <h3 class="producto-nombre">${prod.nombre}</h3>
@@ -115,15 +140,8 @@
                             <span class="precio-label">Precio</span>
                             <span class="producto-precio">$${prod.precio.toLocaleString('es-AR')}</span>
                         </div>
-                        <a href="${urlWhatsapp}" target="_blank" class="btn-whatsapp">
-                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;">
-                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.265 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.855.001-2.63-1.02-5.101-2.877-6.959-1.858-1.858-4.331-2.88-6.967-2.881-5.442 0-9.867 4.42-9.87 9.856-.001 1.761.47 3.483 1.365 5.011l-.98 3.582 3.664-.961zm11.366-5.875c-.327-.164-1.938-.956-2.239-1.066-.301-.111-.521-.165-.74.164-.219.33-.85.111-1.042.33-.192.219-.384.246-.711.082-.327-.164-1.383-.51-2.637-1.627-.976-.87-1.635-1.947-1.827-2.274-.192-.327-.02-.504.143-.668.147-.147.327-.384.492-.575.164-.192.219-.327.328-.547.11-.219.055-.41-.027-.575-.082-.164-.74-1.78-.101-2.651-.252-.604-.515-.521-.74-.521-.192-.01-.41-.01-.628-.01-.219 0-.575.082-.876.411-.3.33-1.148 1.121-1.148 2.735 0 1.614 1.176 3.172 1.34 3.391.164.219 2.314 3.533 5.606 4.954.783.338 1.396.541 1.874.693.788.251 1.505.215 2.072.13.632-.095 1.938-.792 2.212-1.558.274-.766.274-1.422.192-1.558-.082-.136-.3-.219-.627-.384z"/>
-                            </svg>
-                            Consultar por WhatsApp
-                        </a>
-                        <button class="btn-agregar-carrito" onclick="agregarAlCarrito('${encodeURIComponent(prod.nombre)}', ${Number(prod.precio)})">
-                            + Agregar al carrito
-                        </button>
+                        ${botonWhatsapp}
+                        ${botonCarrito}
                     </div>
                 `;
                 grid.appendChild(card);
@@ -159,6 +177,10 @@
 
         function agregarAlCarrito(nombreCodificado, precio) {
             const nombre = decodeURIComponent(nombreCodificado);
+            const producto = PRODUCTOS.find(p => p.nombre === nombre);
+            if (producto && !tieneStock(producto)) {
+                return;
+            }
             const existente = carrito.find(item => item.nombre === nombre);
             if (existente) {
                 existente.cantidad += 1;
