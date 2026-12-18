@@ -2,15 +2,15 @@ const TELEFONO_WHATSAPP = "5493754524366";
 
 const PRODUCTOS = [
   {
-    id: 1,
-    nombre: "Mate Imperial — Virola de Acero",
-    categoria: "Mates",
-    material: "Calabaza forrada",
-    precio: 22000,
-    imagen: "imperial-virola-acero.jpg.jpg",
-    descripcion: "Mate imperial en tono oscuro con virola de acero cincelada y base firme, diseñado para quienes prefieren un estilo sobrio con detalles tradicionales."
-    stock: true
-  },
+      id: 1,
+      nombre: "Mate Imperial – Virola de Acero",
+      categoria: "Mates",
+      material: "Calabaza forrada",
+      precio: 22000,
+      imagen: "imperial-virola-acero.jpg",
+      descripcion: "Mate imperial en tono oscuro con virola de acero cincelada y base firme, diseñado para quienes prefieren un estilo sobrio.",
+      stock: true
+    },
   {
     id: 2,
     nombre: "Mate Imperial — Animal Print",
