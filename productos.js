@@ -7,7 +7,7 @@ const PRODUCTOS = [
       categoria: "Mates",
       material: "Calabaza forrada",
       precio: 22000,
-      imagen: "imperial-virola-acero.jpg",
+      imagen: "imperial-virola-acero.jpg.jpg",
       descripcion: "Mate imperial en tono oscuro con virola de acero cincelada y base firme, diseñado para quienes prefieren un estilo sobrio.",
       stock: true
     },
