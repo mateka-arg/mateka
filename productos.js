@@ -51,7 +51,7 @@ const PRODUCTOS = [
     nombre: "Mate Imperial — Algarrobo",
     categoria: "Mates",
     material: "Madera de algarrobo",
-    precio: 20000,
+    precio: 17000,
     imagen: "imperial-algarrobo.jpg.jpg",
     descripcion: "Mate imperial torneado en madera de algarrobo con vetas naturales y virola labrada, combinando calidez orgánica con terminación artesanal."
   },
@@ -107,6 +107,6 @@ const PRODUCTOS = [
     material: "Acero inoxidable",
     precio: 6000,
     imagen: "bombilla-pico-de-loro.jpg.jpg",
-    descripcion: "Es de acero inoxidable. Bombilla pico de loro de diseño clásico y curvo, resistente y fácil de limpiar."
+    descripcion: "Bombilla pico de loro de diseño clásico y curvo de acero inoxidable. "
   }
 ];
