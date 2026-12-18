@@ -579,3 +579,65 @@ footer {
 .btn-enviar-pedido:hover {
   background-color: var(--color-whatsapp-hover);
 }
+/* ==========================================
+   ESTADO SIN STOCK
+   ========================================== */
+.producto-card.sin-stock {
+  opacity: 0.88;
+  border-color: #d6a3a3;
+}
+
+.producto-card.sin-stock .producto-imagen {
+  filter: grayscale(65%) brightness(0.75);
+}
+
+.producto-card.sin-stock .producto-imagen-wrapper::after {
+  content: '✕';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  font-weight: 800;
+  color: rgba(185, 28, 28, 0.92);
+  background-color: rgba(127, 29, 29, 0.18);
+  pointer-events: none;
+}
+
+.badge-sin-stock {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.btn-sin-stock,
+.btn-whatsapp.deshabilitado,
+.btn-agregar-carrito:disabled {
+  background-color: #9ca3af;
+  color: #f3f4f6;
+  box-shadow: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-sin-stock {
+  margin-top: 8px;
+  width: 100%;
+  border: none;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: center;
+}
